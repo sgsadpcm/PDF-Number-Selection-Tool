@@ -3,118 +3,151 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>機電檢驗照片 PDF 框選工具｜平板最佳化版</title>
+<title>機電檢驗照片 PDF 框選工具（改良版）</title>
 <style>
-  :root{--bg:#eef4fb;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#dbe7f3}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#f8fbff 0,#eef4fb 100%);color:var(--ink)}
-  .wrap{max-width:1220px;margin:0 auto;padding:22px}
-  .hero{background:linear-gradient(135deg,#075985,#2563eb);color:#fff;border-radius:24px;padding:24px;box-shadow:0 18px 40px rgba(15,23,42,.18);margin-bottom:18px}
-  .hero h1{margin:0 0 8px;font-size:28px}.hero p{margin:0;color:#dbeafe;line-height:1.7}
-  .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
-  .card{background:rgba(255,255,255,.94);border:1px solid rgba(219,231,243,.9);border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(15,23,42,.08);margin-bottom:18px}
-  h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:16px 0 8px;color:#334155}
-  .step{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#e0f2fe;color:#075985;font-weight:800;margin-right:8px}
-  input[type=file]{display:block;width:100%;padding:12px;border:1px dashed #93c5fd;border-radius:14px;background:#f8fbff;font-size:16px}
-  textarea{width:100%;min-height:190px;font-size:17px;line-height:1.55;padding:14px;border:1px solid #cbd5e1;border-radius:14px;resize:vertical;outline:none;background:#fff}
-  textarea:focus{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(125,211,252,.28)}
-  .mode{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 12px}.mode label{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #cbd5e1;background:#fff;border-radius:14px;cursor:pointer;font-weight:800;color:#334155}.mode input{accent-color:#2563eb}
-  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
-  button{border:0;border-radius:14px;padding:13px 18px;font-weight:800;font-size:16px;cursor:pointer;transition:.15s transform,.15s opacity}
-  button:hover{transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}
-  .primary{background:#2563eb;color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.28)}.secondary{background:#64748b;color:#fff}.ghost{background:#e2e8f0;color:#0f172a}
-  .status{font-weight:800;margin-top:12px;white-space:pre-wrap;color:#075985}.box{padding:12px 14px;border-radius:14px;margin-top:12px;white-space:pre-wrap;line-height:1.6}.ok{background:#ecfeff;color:#155e75}.warn{background:#fff7ed;color:#9a3412}
-  .note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:14px;color:#475569;font-size:14px;line-height:1.7}.note ol{margin:8px 0 0 20px;padding:0}.note li{margin:8px 0}
-  .pill{display:inline-flex;align-items:center;gap:6px;background:#e0f2fe;color:#075985;border:1px solid #bae6fd;border-radius:999px;padding:6px 10px;font-weight:800;margin:4px}
-  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px;background:#fff;border-radius:14px;overflow:hidden}th,td{border-bottom:1px solid #e2e8f0;padding:10px;text-align:left;vertical-align:top}th{background:#f1f5f9;color:#334155}
-  .small{font-size:13px;color:#64748b}.loader{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:.2s width}.hint{font-size:13px;color:#64748b;margin-top:6px}
-  [hidden]{display:none!important}
-  .mode label:has(input:checked){border-color:#2563eb;background:#eff6ff;color:#075985}
-  .import-panel{background:#f8fafc;border:1px solid #dbe7f3;border-radius:16px;padding:14px}
-  .import-panel p{margin:0 0 10px;font-size:14px;color:#475569;line-height:1.7}
-  .import-metrics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-  .import-metrics span{background:#e0f2fe;color:#075985;border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px}
-  .import-preview{overflow-x:auto;max-height:260px;overflow-y:auto}
-  .import-preview table{margin-top:0;font-size:13px}.import-preview th{position:sticky;top:0}
-  .import-preview td:first-child{white-space:nowrap}
-  .performance{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:12px;background:#f1f7fd;border:1px solid #dbe7f3;border-radius:14px}
-  .performance label{font-size:14px;font-weight:700;color:#075985}
-  select{font:inherit;font-size:14px;padding:8px 12px;border:1px solid #b7cee2;border-radius:10px;background:white;color:#0f172a;max-width:100%}
-  .performance .hint{flex-basis:100%;margin:0;line-height:1.5}
-  .download-link{display:inline-flex;align-items:center;text-decoration:none;background:#075985;color:#fff;font-weight:800;border-radius:12px;padding:12px 18px}
-  .table-scroll{overflow-x:auto;width:100%}.table-scroll table{min-width:660px}
-  .pager{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.pager button{font-size:14px;padding:9px 12px}
-  .wrap,.grid,.card{min-width:0}.file-note{overflow-wrap:anywhere}
-  @media(max-width:600px){.wrap{padding:12px}.card{padding:15px}.hero{padding:18px}.hero h1{font-size:23px}}
+:root{--bg:#f3f5f7;--white:#fff;--ink:#182b3b;--muted:#657587;--line:#dfe5eb;--blue:#155d80;--blue-dark:#12455e;--orange:#e77821;--blue-soft:#eef6fa;--shadow:0 8px 24px rgba(30,49,65,.055)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.55}
+.wrap{max-width:1280px;margin:auto;padding:28px 30px 42px;min-width:0}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#183144;color:#fff;border-radius:16px;padding:26px 28px 26px 32px;border-left:5px solid var(--orange);margin-bottom:22px;box-shadow:0 10px 26px rgba(24,49,68,.14)}
+.hero h1{font-size:clamp(21px,2.1vw,29px);font-weight:750;letter-spacing:.015em;margin:0 0 5px;line-height:1.35}
+.hero p{color:#c0d0dc;margin:0;font-size:14px}
+.local-note{white-space:nowrap;display:flex;gap:9px;align-items:center;color:#e3edf4;background:#29475b;padding:9px 12px;border-radius:7px;font-size:12px}
+.local-note::before{content:"";width:7px;height:7px;border-radius:50%;background:#78d9af}
+.grid{display:grid;grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);align-items:start;gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:24px;min-width:0;box-shadow:var(--shadow);margin-bottom:20px}
+.card-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.card-heading h2{margin:0;font-size:18px;font-weight:750;letter-spacing:.025em}
+.section{margin-top:19px;padding-top:19px;border-top:1px solid #edf0f3}
+.field-label{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:14px;font-weight:750;color:var(--ink)}
+.step{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:#e8eff3;color:#27566d;font-size:13px;font-weight:800;flex:none}
+.upload{display:block;background:#f8fafb;border:1px dashed #acc0cf;border-radius:10px;padding:12px}
+input[type=file]{display:block;width:100%;max-width:100%;font:inherit;font-size:14px;color:#536678;min-height:44px}
+input[type=file]::file-selector-button{background:#fff;border:1px solid #c1d0dc;color:var(--blue-dark);font:inherit;font-weight:720;padding:9px 13px;border-radius:7px;margin-right:11px;cursor:pointer}
+input[type=file]::-webkit-file-upload-button{background:#fff;border:1px solid #c1d0dc;color:var(--blue-dark);font:inherit;font-weight:720;padding:9px 13px;border-radius:7px;margin-right:11px;cursor:pointer}
+textarea{display:block;width:100%;min-height:170px;font:inherit;font-size:15px;line-height:1.65;padding:12px 14px;border:1px solid var(--line);border-radius:9px;resize:vertical;background:#fcfdfe;color:var(--ink)}
+textarea:focus,select:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #92c9e2;outline-offset:2px}
+.mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.mode label{display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;padding:9px 7px;min-height:46px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12.5px;font-weight:700;color:#516578;cursor:pointer}
+.mode input,.output-option input{accent-color:var(--blue);flex:none;margin:0}
+.mode label:has(input:checked){border-color:#73a2b9;background:#eef6fa;color:var(--blue-dark)}
+.output-options{display:grid;gap:10px}
+.output-option{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:15px 13px;cursor:pointer;min-height:74px;background:white}
+.output-option input{margin-top:4px;width:17px;height:17px}
+.output-option:has(input:checked){border-color:#6c9ab2;box-shadow:0 0 0 1px #6c9ab2 inset;background:var(--blue-soft)}
+.option-title{display:block;font-size:14px;font-weight:750;margin-bottom:3px;color:var(--ink)}
+.option-desc{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.performance{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 12px;padding-top:18px;margin-top:18px;border-top:1px solid #edf0f3}
+.performance label{font-weight:720}
+select{width:100%;min-height:43px;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.performance .hint{grid-column:1/-1;margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button,.download-link{font:inherit;font-weight:750;border:1px solid transparent;border-radius:8px;padding:11px 16px;min-height:44px;cursor:pointer;transition:background .15s ease,color .15s ease;text-align:center}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--blue);color:#fff;flex:1;font-size:15px}.primary:hover:not(:disabled){background:var(--blue-dark)}
+.secondary,.ghost{background:#fff;border-color:#d5dee5;color:#465b6b}.secondary:hover:not(:disabled),.ghost:hover:not(:disabled){background:#ecf1f5}
+.download-link{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;background:#216a54;color:#fff;flex:1}
+.download-link:hover{background:#18523f}
+.loader{height:6px;background:#e8edf1;border-radius:6px;overflow:hidden;margin-top:18px}.bar{height:100%;width:0;background:linear-gradient(90deg,#4d9fbe,var(--blue));transition:width .2s ease}
+.status{font-size:13px;font-weight:700;margin-top:9px;color:var(--blue-dark);white-space:pre-wrap}
+.box{padding:10px 13px;border-radius:8px;margin-top:9px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55}.ok{background:#eaf6f0;color:#1f614b;border:1px solid #d2eadc}.warn{background:#fff6e9;color:#8a4614;border:1px solid #f1dfbe}
+.hint,.small{font-size:12px;color:var(--muted);line-height:1.5}.hint{margin:7px 0 0}.file-note{overflow-wrap:anywhere}
+.import-panel{min-width:0}
+.import-metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.import-metrics span{background:#f0f5f8;border:1px solid #dbe6ed;color:#31566b;padding:5px 9px;font-weight:700;border-radius:7px;font-size:12px}
+.import-preview{overflow:auto;max-height:232px;margin-top:10px;border:1px solid var(--line);border-radius:8px}
+.import-preview .hint{padding:5px 10px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}th,td{text-align:left;border-bottom:1px solid #e9edf0;padding:10px;vertical-align:top}th{background:#f0f4f7;color:#486072;font-weight:700;white-space:nowrap}tbody tr:last-child td{border-bottom:0}
+.import-preview table{font-size:12px}.import-preview th{position:sticky;top:0}.import-preview td:first-child{white-space:nowrap}
+details{margin-top:15px;border-top:1px solid #e8edf1;padding-top:13px;color:#526575}
+summary{font-weight:720;cursor:pointer;color:#34546b;font-size:13px}
+details ol{margin:8px 0 0 17px;padding:0;font-size:12px;line-height:1.65}details li{margin:4px 0}
+details code{font-size:11px;word-break:break-word;color:#34546b}
+.results-head{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.results-head h2{margin:0;font-size:18px}
+#floorTags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#edf4f7;color:#2b5870;border:1px solid #d8e5ed;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700}
+.table-scroll{overflow-x:auto;width:100%;border:1px solid var(--line);border-radius:8px;margin-top:14px}.table-scroll table{min-width:670px}.table-scroll.compact table{min-width:320px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}.pager button{font-size:12px;padding:6px 10px;min-height:36px}
+[hidden]{display:none!important}
+@media(max-width:950px){.wrap{padding:20px}.grid{gap:14px}.card{padding:19px}.mode label{font-size:12px}.hero{padding:20px 22px}}
+@media(max-width:740px){.wrap{padding:14px}.grid{grid-template-columns:1fr;gap:0}.hero{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:15px;padding:20px}.local-note{padding:5px 9px}.card{padding:17px;margin-bottom:14px}.card-heading{margin-bottom:14px}.mode{gap:5px}.mode label{min-height:46px;padding:8px 4px}.option-title{font-size:14px}.hero p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <h1>機電檢驗照片 PDF 框選工具｜平板最佳化版</h1>
-    <p>完整照片 PDF ＋ 缺失項目 Word／手動清單 → 自動框選照片、建立樓層導航及圖面確認／技師用印標記。所有資料均在本機處理。</p>
-  </div>
+<main class="wrap">
+  <header class="hero">
+    <div><h1>機電檢驗照片 PDF 框選工具（改良版）</h1>
+    <p>匯入缺失資料，快速產生複驗用檢驗照片 PDF。</p></div>
+    <div class="local-note">本機處理 · 資料不上傳伺服器</div>
+  </header>
   <div class="grid">
-    <div class="card">
-      <h2><span class="step">1</span>選擇照片 PDF</h2>
-      <input id="pdfFile" type="file" accept="application/pdf" />
-      <div id="fileInfo" class="hint file-note"></div>
-      <h3><span class="step">2</span>選擇輸入格式</h3>
-      <div class="mode">
-        <label><input type="radio" name="inputMode" value="docx" checked> 匯入缺失項目（Word）</label>
-        <label><input type="radio" name="inputMode" value="numbers"> 貼上照片編號清單</label>
-        <label><input type="radio" name="inputMode" value="advice"> 貼上缺失敘述、改善建議及照片編號清單</label>
+    <section class="card" aria-labelledby="import-heading">
+      <div class="card-heading"><h2 id="import-heading">資料匯入</h2></div>
+      <h3 class="field-label"><span class="step">1</span><label for="pdfFile">檢驗照片 PDF</label></h3>
+      <div class="upload"><input id="pdfFile" type="file" accept=".pdf,application/pdf" /><div id="fileInfo" class="hint file-note">選擇完整照片 PDF。</div></div>
+      <div class="section">
+        <h3 class="field-label"><span class="step">2</span>缺失資料來源</h3>
+        <div class="mode" role="group" aria-label="缺失資料來源">
+          <label><input type="radio" name="inputMode" value="docx" checked> 匯入 Word</label>
+          <label><input type="radio" name="inputMode" value="numbers"> 貼上照片編號</label>
+          <label><input type="radio" name="inputMode" value="advice"> 貼上三欄清單</label>
+        </div>
+        <h3 id="inputTitle" class="field-label">匯入缺失項目</h3>
+        <textarea id="numbers" aria-labelledby="inputTitle" hidden></textarea>
+        <div id="docxPanel" class="import-panel">
+          <div class="upload"><input id="docxFile" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="匯入缺失項目 Word（DOC、DOCX）" />
+          <div class="hint">支援 Word 97–2003 (.doc) 與 Word (.docx)</div></div>
+          <div id="docxStatus" class="hint" role="status" aria-live="polite">尚未選擇 Word。</div>
+          <div id="docxMetrics" class="import-metrics" hidden></div>
+          <div id="docxPreview" class="import-preview" hidden></div>
+        </div>
+        <div id="formatHint" class="hint"></div>
+        <button class="ghost" id="testBtn" style="margin-top:10px" hidden>填入範例</button>
       </div>
-      <h3 id="inputTitle"><span class="step">3</span>貼上照片編號清單</h3>
-      <textarea id="numbers" hidden></textarea>
-      <div id="docxPanel" class="import-panel">
-        <p>選取 SGS 缺失項目 Word 原始檔（.docx），自動讀取第一個表格的缺失項目、改善建議及照片欄，不必另外複製貼上。</p>
-        <input id="docxFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="匯入缺失項目 Word" />
-        <div id="docxStatus" class="hint" role="status" aria-live="polite">尚未選擇 Word。</div>
-        <div id="docxMetrics" class="import-metrics" hidden></div>
-        <div id="docxPreview" class="import-preview" hidden></div>
+    </section>
+    <section class="card" aria-labelledby="output-heading">
+      <div class="card-heading"><h2 id="output-heading">輸出設定</h2></div>
+      <h3 class="field-label"><span class="step">3</span>選擇輸出方式</h3>
+      <div class="output-options" role="group" aria-label="輸出方式">
+        <label class="output-option"><input type="radio" name="outputMode" value="full" checked>
+          <span><span class="option-title">樓層導航＋圖面確認／技師用印</span><span class="option-desc">淺藍框、樓層導航、返回按鈕及適用的特殊標記。</span></span>
+        </label>
+        <label class="output-option"><input type="radio" name="outputMode" value="highlight">
+          <span><span class="option-title">單純自動框選照片</span><span class="option-desc">只加上淺藍框，不新增頁面、導航或特殊標記。</span></span>
+        </label>
       </div>
-      <div id="formatHint" class="hint"></div>
       <div class="performance">
         <label for="memoryMode">處理模式</label>
         <select id="memoryMode">
           <option value="auto" selected>自動最佳化（推薦）</option>
-          <option value="low">平板／大量資料省記憶體</option>
+          <option value="low">平板／省記憶體</option>
           <option value="high">電腦／高解析導航</option>
         </select>
         <div class="hint" id="memoryHint"></div>
       </div>
       <div class="row">
-        <button class="primary" id="runBtn">產生正式版 PDF</button>
-        <button class="ghost" id="testBtn">填入範例資料</button>
-        <button class="secondary" id="clearBtn">清除</button>
+        <button class="primary" id="runBtn">產生 PDF</button>
+        <button class="secondary" id="clearBtn">清除資料</button>
       </div>
-      <div class="loader"><div id="bar" class="bar"></div></div>
-      <div id="status" class="status" role="status" aria-live="polite"></div><div id="message"></div>
-      <div class="row" id="downloadPanel" hidden><a id="downloadLink" class="download-link" download>下載完整 PDF</a><button id="releaseBtn" class="ghost">釋放輸出檔暫存</button></div>
-    </div>
-    <div class="card">
-      <h2>使用教學</h2>
-      <div class="note"><ol>
-        <li><b>選擇照片 PDF：</b>請上傳該案場完整的檢驗照片 PDF，工具會依 PDF 內的「照片 N」文字定位並加上淺藍框。</li>
-        <li><b>選擇輸入格式：</b>預設「匯入缺失項目（Word）」，直接選取 .docx 檔案即可。也可改用純照片編號或三欄貼上模式。</li>
-        <li><b>Word 格式：</b>第一個表格須為「項次｜缺失項目｜改善建議｜照片」四欄，第一列為標題。照片欄應為正整數；保留原始照片號碼，不重新編號。尾端空白列會自動略過；不合法或互相衝突的照片資料會提示修正。</li>
-        <li><b>確認 Word 匯入結果：</b>確認讀取筆數、圖面確認／技師用印統計及前五筆預覽。無須將任何文字貼入輸入框，直接按「產生正式版 PDF」。</li>
-        <li><b>三欄格式：</b>每列一筆，格式為「缺失敘述 + Tab + 改善建議 + Tab + 照片號碼」，例如：<br><b>(照明系統)A棟17F外牆LOGO燈圖說未標示　重新標示　62</b></li>
-        <li><b>樓層判斷：</b>Word 或三欄模式完全依輸入的缺失敘述判斷棟別、樓層及摘要；PDF 只用來找照片號碼位置。</li>
-        <li><b>排序規則：</b>RF／屋突 → R層 → 標準層 → 1MF → B1F 往下；同樓層依 A棟、B棟、C棟…排序，無棟別會排在該樓層最後。</li>
-        <li><b>特殊標記：</b>改善建議含「修正標示、釐清修正、盡速安裝」會標示「圖面確認」；含「釐清修正」會額外標示「技師用印」。</li>
-        <li><b>導航操作：</b>輸出 PDF 第一頁起會新增樓層導航表；原 PDF 每頁上下方會出現該頁實際樓層按鈕，例如 <b>NAV A-17F</b>，點擊可回到對應導航列。</li>
-        <li><b>平板／大量資料：</b>預設自動使用省記憶體模式。會分段掃描、逐頁製作導航頁，僅調整新增導航頁的解析度，原 PDF 照片不重新取樣、不降低品質、不拆分。運算期間請保持畫面開啟。</li>
-        <li><b>下載：</b>完成後按「下載完整 PDF」。平板若開啟 PDF 預覽，可使用分享功能儲存到「檔案」。確認儲存後可按「釋放輸出檔暫存」。</li>
-        <li><b>離線使用：</b>請將 <b>pdf.min.js、pdf.worker.min.js、pdf-lib.min.js</b> 放在 <b>./pdf-lib-master/libs/</b> 目錄下。Word 解析所需 JSZip 已內嵌，不需另外下載。</li>
-      </ol></div>
-      <h3>棟別／樓層統計</h3><div id="floorTags" class="small">尚未執行。</div>
-    </div>
+      <div class="loader" aria-hidden="true"><div id="bar" class="bar"></div></div>
+      <div id="status" class="status" role="status" aria-live="polite">等待匯入資料</div><div id="message"></div>
+      <div class="row" id="downloadPanel" hidden><a id="downloadLink" class="download-link" download>下載完整 PDF</a><button id="releaseBtn" class="ghost">釋放暫存</button></div>
+      <details><summary>使用教學</summary><ol>
+        <li>選擇完整照片 PDF，再匯入缺失 Word 或貼上清單。</li>
+        <li>Word 第一個表格：項次、缺失項目、改善建議、照片。三欄貼上以 Tab 分隔。</li>
+        <li>選擇輸出方式並產生 PDF，完成後下載；平板可分享至「檔案」。</li>
+      </ol><div class="hint">原始照片品質不變。離線使用需保留原有 <code>pdf-lib-master/libs/</code> 三個 JS 檔案。</div></details>
+    </section>
   </div>
-  <div class="card"><h2>結果摘要</h2><div id="summary" class="small">尚未執行。</div><div id="resultTable"></div></div>
-</div>
-
+  <section class="card" aria-labelledby="results-heading">
+    <div class="results-head"><h2 id="results-heading">處理結果</h2><span id="summary" class="small">尚未執行。</span></div>
+    <div id="floorTags" class="small" hidden></div>
+    <div id="resultTable"></div>
+  </section>
+</main>
 <script src="./pdf-lib-master/libs/pdf.min.js"></script>
 <script>
 // GitHub Pages／HTTP 使用真正的 PDF.js Worker，避免在主執行緒重複載入。
@@ -159,13 +192,19 @@ function chooseProfile(file, count=0){
 }
 function refreshProfile(){
   const f=$("pdfFile").files[0], p=chooseProfile(f,docxRecords?.length||0);
-  $("fileInfo").textContent=f?`檔案大小：${(f.size/MB).toFixed(1)} MB`:"";
-  $("memoryHint").textContent=(p.low?"本次將優先節省記憶體，逐頁製作導航。":"將使用高解析導航；大量資料會自動切換省記憶體模式（自動模式時）。")+
-    " 原始檢驗照片品質不變。"+(f&&f.size>=150*MB?" 此 PDF 較大，仍可能超出個別平板容量。":"");
+  $("fileInfo").textContent=f?`${f.name} · ${(f.size/MB).toFixed(1)} MB`:"選擇完整照片 PDF。";
+  const full=getOutputMode()==="full";
+  $("memoryHint").textContent=(p.low?"省記憶體處理。":full?"高解析導航；自動模式會依資料量切換。":"僅框選，無須生成導航畫布。")+
+    " 原始照片品質不變。"+(f&&f.size>=150*MB?" 大型 PDF 仍受平板記憶體限制。":"");
 }
 function releaseOutput(){
   if(outputUrl){URL.revokeObjectURL(outputUrl);outputUrl=null;}
   $("downloadLink").removeAttribute("href");$("downloadPanel").hidden=true;
+}
+function invalidateResults(){
+  releaseOutput();
+  statusEl.textContent="等待產生 PDF";messageEl.innerHTML="";summaryEl.textContent="尚未執行。";
+  floorTagsEl.innerHTML="";floorTagsEl.hidden=true;resultTableEl.innerHTML="";barEl.style.width="0%";
 }
 function setOutput(blob, filename){
   releaseOutput();
@@ -173,7 +212,7 @@ function setOutput(blob, filename){
   $("downloadLink").href=outputUrl;$("downloadLink").download=filename;
   $("downloadPanel").hidden=false;
 }
-$("pdfFile").addEventListener("change",()=>{releaseOutput();refreshProfile()});
+$("pdfFile").addEventListener("change",()=>{invalidateResults();refreshProfile();syncRunButton()});
 $("memoryMode").addEventListener("change",refreshProfile);
 $("releaseBtn").addEventListener("click",releaseOutput);
 // 瀏覽器卸載時會自行回收 URL，避免 iPad 另開預覽時提前撤銷。
@@ -185,7 +224,7 @@ function clearDocx(){
   docxMetricsEl.hidden=true; docxPreviewEl.hidden=true; docxMetricsEl.replaceChildren(); docxPreviewEl.replaceChildren();
   syncRunButton();refreshProfile();
 }
-function syncRunButton(){ $("runBtn").disabled=running || (getMode()==="docx" && (docxBusy || !docxRecords?.length)); }
+function syncRunButton(){ $("runBtn").disabled=running || !$("pdfFile").files[0] || (getMode()==="docx" ? (docxBusy || !docxRecords?.length) : !textarea.value.trim()); }
 function directWordChildren(node,localName){return Array.from(node.children).filter(n=>n.namespaceURI===WML && n.localName===localName);}
 function wordCellText(cell){return Array.from(cell.getElementsByTagNameNS(WML,"t"),n=>n.textContent).join("").trim();}
 function photoNumber(value){
@@ -194,23 +233,25 @@ function photoNumber(value){
   if(!m)return null;
   const n=Number(m[1]); return Number.isSafeInteger(n)&&n>0?n:null;
 }
-async function parseItemDocx(file){
-  if(!/\.docx$/i.test(file.name))throw new Error("請選擇 .docx 格式的缺失項目 Word。");
+async function parseOpenXmlWord(buffer){
   if(typeof JSZip==="undefined")throw new Error("Word 解析模組未載入。");
-  const zip=await JSZip.loadAsync(await file.arrayBuffer());
+  const zip=await JSZip.loadAsync(buffer);
   const entry=zip.file("word/document.xml");
   if(!entry)throw new Error("找不到 Word 主文件，請確認檔案格式。");
   const xml=new DOMParser().parseFromString(await entry.async("string"),"application/xml");
   if(xml.getElementsByTagName("parsererror").length)throw new Error("Word XML 無法解析。");
   const tbl=xml.getElementsByTagNameNS(WML,"tbl")[0];
   if(!tbl)throw new Error("找不到缺失項目主表格。");
-  const rows=directWordChildren(tbl,"tr");
+  const rows=directWordChildren(tbl,"tr").map(row=>directWordChildren(row,"tc").map(wordCellText));
+  return parseDefectRows(rows);
+}
+function parseDefectRows(rows){
   if(rows.length<2)throw new Error("第一個表格至少需要標題列及一筆資料。");
-  const headers=directWordChildren(rows[0],"tc").map(c=>wordCellText(c).replace(/\s+/g,""));
+  const headers=rows[0].map(c=>String(c).replace(/\s+/g,""));
   if(headers.length<4 || !/項次|編號/.test(headers[0]) || !/缺失/.test(headers[1]) || !/改善建議/.test(headers[2]) || !/照片/.test(headers[3]))throw new Error("第一個表格欄位不符：須依序為「項次、缺失項目、改善建議、照片」。");
   const out=new Map(), issues=[]; let skipped=0, duplicates=0;
   for(let i=1;i<rows.length;i++){
-    const cs=directWordChildren(rows[i],"tc").map(wordCellText);
+    const cs=rows[i];
     if(cs.length<4){if(cs.some(Boolean))issues.push(`第 ${i+1} 列：不足四欄`);else skipped++;continue;}
     const [itemNo,defect,advice,rawPhoto]=cs;
     if(!defect&&!advice&&!rawPhoto){skipped++;continue;}
@@ -229,7 +270,161 @@ async function parseItemDocx(file){
   if(!out.size)throw new Error("沒有可用的缺失項目資料。");
   return {records:[...out.values()].sort((a,b)=>a.photoNo-b.photoNo),skipped,duplicates};
 }
+// Word 97–2003 Binary (.doc), CFB + FIB/CLX text pieces. Local-only, never executes Word content.
+function readCompoundWord(buffer){
+  const bytes=new Uint8Array(buffer), dv=new DataView(buffer), FREE=0xffffffff, END=0xfffffffe;
+  const fail=()=>{throw new Error("Word 97–2003 檔案結構不完整或不支援。請另存為 .docx 後再匯入。")};
+  const signature=[0xd0,0xcf,0x11,0xe0,0xa1,0xb1,0x1a,0xe1];
+  if(bytes.length<512||signature.some((v,i)=>bytes[i]!==v))fail();
+  const u16=p=>dv.getUint16(p,true),u32=p=>dv.getUint32(p,true);
+  const major=u16(26), sec=2**u16(30), mini=2**u16(32);
+  if(u16(28)!==0xfffe||!((major===3&&sec===512)||(major===4&&sec===4096))||mini!==64||bytes.length<sec)fail();
+  const sectors=Math.floor(bytes.length/sec)-1;
+  const offset=id=>{if(!Number.isInteger(id)||id<0||id>=sectors)fail();return (id+1)*sec};
+  const fatIds=[], fatSeen=new Set(), nf=u32(44), nd=u32(72);
+  const addFat=id=>{if(id===FREE)return;if(fatSeen.has(id)||id>=sectors)fail();fatSeen.add(id);fatIds.push(id)};
+  if(nf>sectors||nd>sectors)fail();
+  for(let i=0;i<109&&fatIds.length<nf;i++)addFat(u32(76+i*4));
+  let dif=u32(68);const difSeen=new Set();
+  for(let k=0;k<nd&&fatIds.length<nf;k++){
+    if(difSeen.has(dif))fail();difSeen.add(dif);const p=offset(dif);
+    for(let i=0;i<sec/4-1&&fatIds.length<nf;i++)addFat(u32(p+i*4));
+    dif=u32(p+sec-4);
+  }
+  if(fatIds.length!==nf)fail();
+  const fat=new Uint32Array(nf*sec/4);
+  for(let i=0;i<nf;i++){const p=offset(fatIds[i]);for(let j=0;j<sec/4;j++)fat[i*sec/4+j]=u32(p+j*4)}
+  function chain(start,table,max,count){
+    const list=[],seen=new Set();let id=start;
+    while(id!==END){
+      if(id>=max||id>=table.length||seen.has(id)||id===FREE)fail();
+      seen.add(id);list.push(id);
+      if(count!==undefined&&list.length>count)fail();
+      id=table[id];
+    }
+    if(count!==undefined&&list.length!==count)fail();
+    return list;
+  }
+  function regular(start,size){
+    if(size!==undefined&&(!Number.isSafeInteger(size)||size<0||size>bytes.length))fail();
+    if(size===0)return new Uint8Array(0);
+    const ids=chain(start,fat,sectors,size===undefined?undefined:Math.ceil(size/sec));
+    const out=new Uint8Array(size===undefined?ids.length*sec:size);
+    for(let i=0;i<ids.length;i++){const p=offset(ids[i]);out.set(bytes.subarray(p,p+Math.min(sec,out.length-i*sec)),i*sec)}
+    return out;
+  }
+  const dir=regular(u32(48)), dd=new DataView(dir.buffer), entries=new Map();
+  const utf16=new TextDecoder("utf-16le",{ignoreBOM:true});
+  let root=null;const directory=[];
+  for(let p=0;p+128<=dir.length;p+=128){
+    const type=dir[p+66], len=dd.getUint16(p+64,true);
+    if(type!==1&&type!==2&&type!==5)continue;
+    if(len<2||len>64||len%2)fail();
+    const name=utf16.decode(dir.subarray(p,p+len-2)).toLowerCase();
+    const start=dd.getUint32(p+116,true), low=dd.getUint32(p+120,true), high=major===4?dd.getUint32(p+124,true):0,size=low+high*4294967296;
+    const item={start,size,name,type,left:dd.getUint32(p+68,true),right:dd.getUint32(p+72,true),child:dd.getUint32(p+76,true)};
+    directory[p/128]=item;if(type===5)root=item;
+  }
+  if(!root)fail();
+  // Only read streams belonging to the root storage; embedded OLE objects can
+  // have their own WordDocument stream with the same name.
+  const siblings=[root.child], seenDir=new Set();
+  while(siblings.length){
+    const id=siblings.pop();if(id===FREE)continue;
+    if(seenDir.has(id)||!directory[id])fail();
+    seenDir.add(id);const item=directory[id];siblings.push(item.left,item.right);
+    if(item.type===2){if(entries.has(item.name))fail();entries.set(item.name,item)}
+  }
+  let miniStream=null,miniFat=null;
+  const cutoff=u32(56);if(cutoff!==4096)fail();
+  function stream(name){
+    const e=entries.get(name.toLowerCase());if(!e)fail();
+    if(e.size>=cutoff||e.size===0)return regular(e.start,e.size);
+    if(!miniFat){
+      const n=u32(64);if(n>sectors)fail();
+      const mf=regular(u32(60),n*sec), mfd=new DataView(mf.buffer);
+      miniFat=new Uint32Array(mf.length/4);for(let i=0;i<miniFat.length;i++)miniFat[i]=mfd.getUint32(i*4,true);
+      miniStream=regular(root.start,root.size);
+    }
+    if(e.size>miniStream.length)fail();
+    const ids=chain(e.start,miniFat,Math.floor(miniStream.length/mini),Math.ceil(e.size/mini)), out=new Uint8Array(e.size);
+    for(let i=0;i<ids.length;i++){let p=ids[i]*mini;out.set(miniStream.subarray(p,p+Math.min(mini,e.size-i*mini)),i*mini)}
+    return out;
+  }
+  const doc=stream("WordDocument"), d=new DataView(doc.buffer);
+  if(doc.length<154||d.getUint16(0,true)!==0xa5ec)fail();
+  const nFib=d.getUint16(2,true),flags=d.getUint16(10,true);
+  if(nFib<0xc1)throw new Error("此 .doc 為 Word 97 以前的舊格式，請另存為 .docx。");
+  if(flags&0x8100)throw new Error("此 Word 有加密或密碼保護，請在 Word 解除後重新匯入。");
+  let p=32;const csw=d.getUint16(p,true);p+=2+csw*2;
+  if(p+2>doc.length)fail();const cslw=d.getUint16(p,true);p+=2;
+  if(cslw<4||p+cslw*4+2>doc.length)fail();
+  const ccpText=d.getUint32(p+12,true);p+=cslw*4;
+  const fcCount=d.getUint16(p,true);p+=2;
+  if(fcCount<=33||p+fcCount*8>doc.length||ccpText>doc.length)fail();
+  const fcClx=d.getUint32(p+33*8,true),lcbClx=d.getUint32(p+33*8+4,true);
+  const table=stream(flags&0x200?"1Table":"0Table"),td=new DataView(table.buffer);
+  if(lcbClx<5||fcClx+lcbClx>table.length)fail();
+  let q=fcClx,end=fcClx+lcbClx;
+  while(q<end&&table[q]===1){if(q+3>end)fail();q+=3+td.getUint16(q+1,true)}
+  if(q+5>end||table[q]!==2)fail();
+  const lcb=td.getUint32(q+1,true),base=q+5;
+  if(lcb<4||(lcb-4)%12||base+lcb>end)fail();
+  const count=(lcb-4)/12,pcdBase=base+4*(count+1),chunks=[];
+  if(td.getUint32(base,true)!==0)fail();
+  const ansi=new TextDecoder("windows-1252");
+  for(let i=0;i<count;i++){
+    const start=td.getUint32(base+i*4,true),stop=td.getUint32(base+i*4+4,true);
+    if(stop<start)fail();
+    if(start>=ccpText)break;
+    const fc=td.getUint32(pcdBase+i*8+2,true),compressed=!!(fc&0x40000000),length=Math.min(stop,ccpText)-start;
+    const pos=(fc&0x3fffffff)/(compressed?2:1),n=length*(compressed?1:2);
+    if(!Number.isInteger(pos)||pos+n>doc.length)fail();
+    chunks.push((compressed?ansi:utf16).decode(doc.subarray(pos,pos+n)));
+  }
+  const text=chunks.join("");
+  if(text.length!==ccpText)fail();
+  return text;
+}
+
+// A Word 97–2003 table stores each cell terminator as U+0007 and ends the row
+// with a separate empty terminator. Consume four fields and verify each row delimiter;
+// never guess photo numbers from arbitrary prose.
+function parseLegacyTable(text){
+  const cells=text.split("\x07"), rows=[];
+  const clean=v=>String(v||"").replace(/[\r\n\t\x0b\x0c]/g,"").trim();
+  // Before the first cell, a document can have an ordinary title paragraph.
+  const first=(cells[0]||"").split(/[\r\n\x0c]/).filter(v=>v.trim()).pop()||"";
+  cells[0]=first;
+  const header=cells.slice(0,4).map(clean);
+  if(header.length<4||!(/項次|編號/.test(header[0])&&/缺失/.test(header[1])&&/改善建議/.test(header[2])&&/照片/.test(header[3])))throw new Error("舊版 Word 的第一個表格須依序為「項次、缺失項目、改善建議、照片」。");
+  // The trusted format is exactly four columns. If a row layout is unexpected,
+  // stop import rather than shift columns and accidentally match the wrong photo.
+  let i=0;
+  while(i<cells.length-1){
+    // Ordinary text after a row (preceded by a paragraph break) is outside the
+    // first table. Data rows in the SGS four-column table have no leading break.
+    if(i>0&&/^[\r\n\x0c]/.test(cells[i])){
+      // A subsequent table is ambiguous in the text stream. Do not silently
+      // truncate a list when a later table could contain defects.
+      throw new Error("舊版 Word 含多個表格或不規則列，請另存 .docx，以確保完整讀取第一個表格。");
+    }
+    if(i+4>=cells.length||clean(cells[i+4])!=="")throw new Error(`舊版 Word 第 ${rows.length+1} 列未能辨識為四欄表格，請另存 .docx 或確認表格格式。`);
+    const row=cells.slice(i,i+4).map(clean);
+    if(row.some(v=>/[\x00-\x06\x08-\x0a\x0e-\x1f]/.test(v)))throw new Error(`舊版 Word 第 ${rows.length+1} 列含不支援的欄位控制字元，請另存 .docx。`);
+    rows.push(row);i+=5;
+  }
+  return parseDefectRows(rows);
+}
+async function parseItemDocx(file){
+  if(!/\.docx?$/i.test(file.name))throw new Error("請選擇 .doc 或 .docx 格式的缺失項目 Word。");
+  const buffer=await file.arrayBuffer(), head=new Uint8Array(buffer,0,Math.min(buffer.byteLength,8));
+  if(head[0]===0x50&&head[1]===0x4b)return await parseOpenXmlWord(buffer);
+  if(head[0]===0xd0&&head[1]===0xcf)return parseLegacyTable(readCompoundWord(buffer));
+  throw new Error("不支援此 Word 檔案格式。請另存為 Word 97–2003 (.doc) 或 Word (.docx)。");
+}
 async function loadDocx(){
+  invalidateResults();
   const file=docxFileEl.files[0], revision=++docxRevision;
   docxRecords=null; docxBusy=!!file; docxMetricsEl.hidden=true; docxPreviewEl.hidden=true;
   docxMetricsEl.replaceChildren();docxPreviewEl.replaceChildren();syncRunButton();
@@ -240,22 +435,32 @@ async function loadDocx(){
     if(revision!==docxRevision)return;
     docxRecords=parsed.records;
     docxStatusEl.className="box ok";
-    docxStatusEl.textContent=`匯入成功：${file.name}\n已讀取 ${docxRecords.length} 筆有效照片資料；略過 ${parsed.skipped} 筆空白列。${parsed.duplicates?` 合併 ${parsed.duplicates} 筆完全相同的重複照片。`:""}\n可直接產生 PDF，無須貼上編號。`;
+    docxStatusEl.textContent=`已匯入 ${file.name}｜${docxRecords.length} 筆${parsed.skipped?`，略過 ${parsed.skipped} 列空白`:""}${parsed.duplicates?`，合併 ${parsed.duplicates} 筆重複`:""}。`;
     const metrics=[`有效照片 ${docxRecords.length}`,`圖面確認 ${docxRecords.filter(r=>r.needsDrawCheck).length}`,`技師用印 ${docxRecords.filter(r=>r.needsSeal).length}`];
-    docxMetricsEl.innerHTML=metrics.map(x=>`<span>${escapeHtml(x)}</span>`).join(""); docxMetricsEl.hidden=false;
+    docxMetricsEl.innerHTML=metrics.map(x=>`<span>${escapeHtml(x)}</span>`).join(""); docxMetricsEl.hidden=false;updateOutputUI();
     docxPreviewEl.innerHTML=`<div class="hint">前 ${Math.min(5,docxRecords.length)} 筆預覽（依照片編號排列）</div><table><thead><tr><th>照片</th><th>缺失項目</th><th>改善建議</th></tr></thead><tbody>${docxRecords.slice(0,5).map(r=>`<tr><td>${r.photoNo}</td><td>${escapeHtml(r.defectText)}</td><td>${escapeHtml(r.advice)}</td></tr>`).join("")}</tbody></table>`;
     docxPreviewEl.hidden=false;
   }catch(err){if(revision!==docxRevision)return;docxStatusEl.className="box warn";docxStatusEl.textContent=err.message||String(err);}
   finally{if(revision===docxRevision){docxBusy=false;syncRunButton();refreshProfile();}}
 }
 docxFileEl.addEventListener("change",loadDocx);
-document.querySelectorAll('input[name="inputMode"]').forEach(r=>r.addEventListener("change",updateModeUI));
-$("testBtn").addEventListener("click",()=>{textarea.value=getMode()==="advice"?`(照明系統)A棟17F外牆LOGO燈圖說未標示	重新標示	62
+document.querySelectorAll('input[name="inputMode"]').forEach(r=>r.addEventListener("change",()=>{invalidateResults();updateModeUI()}));
+document.querySelectorAll('input[name="outputMode"]').forEach(r=>r.addEventListener("change",()=>{invalidateResults();refreshProfile();updateOutputUI()}));
+textarea.addEventListener("input",()=>{invalidateResults();syncRunButton()});
+function getOutputMode(){return document.querySelector('input[name="outputMode"]:checked')?.value||"full";}
+function updateOutputUI(){
+  $("runBtn").textContent=getOutputMode()==="full"?"產生導航 PDF":"產生框選 PDF";
+  if(docxRecords?.length){
+    const full=getOutputMode()==="full", metrics=[`有效照片 ${docxRecords.length}`,...(full?[`圖面確認 ${docxRecords.filter(r=>r.needsDrawCheck).length}`,`技師用印 ${docxRecords.filter(r=>r.needsSeal).length}`]:[])];
+    docxMetricsEl.innerHTML=metrics.map(x=>`<span>${escapeHtml(x)}</span>`).join("");
+  }
+}
+$("testBtn").addEventListener("click",()=>{invalidateResults();textarea.value=getMode()==="advice"?`(照明系統)A棟17F外牆LOGO燈圖說未標示	重新標示	62
 (照明系統)A棟17F外牆LOGO燈圖說未標示	重新標示	63
 (照明系統)A棟17F排煙室燈具故障	檢修復原	64
 (照明系統)A棟3F外牆陽台燈故障	檢修復原	73
-(景觀系統)A棟R2F消防機房噴灌設備配置與圖不符(文件：NFB，現場：ELCB)	釐清修正	1612`:"1,2,4,5,6,80,162"});
-$("clearBtn").addEventListener("click",()=>{releaseOutput();textarea.value="";clearDocx();statusEl.textContent="";messageEl.innerHTML="";summaryEl.textContent="尚未執行。";floorTagsEl.textContent="尚未執行。";resultTableEl.innerHTML="";barEl.style.width="0%"});
+(景觀系統)A棟R2F消防機房噴灌設備配置與圖不符(文件：NFB，現場：ELCB)	釐清修正	1612`:"1,2,4,5,6,80,162";syncRunButton()});
+$("clearBtn").addEventListener("click",()=>{releaseOutput();$("pdfFile").value="";textarea.value="";clearDocx();statusEl.textContent="等待匯入資料";messageEl.innerHTML="";summaryEl.textContent="尚未執行。";floorTagsEl.textContent="";floorTagsEl.hidden=true;resultTableEl.innerHTML="";barEl.style.width="0%";refreshProfile();syncRunButton()});
 $("runBtn").addEventListener("click",run);
 
 function getMode(){return document.querySelector('input[name="inputMode"]:checked').value}
@@ -264,18 +469,18 @@ function updateModeUI(){
   $("docxPanel").hidden=!isDocx; textarea.hidden=isDocx; $("testBtn").hidden=isDocx;
   syncRunButton();
   if(isDocx){
-    inputTitle.innerHTML='<span class="step">3</span>匯入缺失項目（.docx）';
-    formatHint.textContent="直接讀取 Word 內四欄表格；照片編號與 PDF 連動，樓層及摘要以 Word 敘述為準。";
+    inputTitle.textContent="缺失項目 Word";
+    formatHint.textContent="表格欄位：項次、缺失項目、改善建議、照片。";
   }else if(getMode()==="advice"){
-    inputTitle.innerHTML='<span class="step">3</span>貼上缺失敘述、改善建議及照片編號清單';
+    inputTitle.textContent="貼上缺失敘述、改善建議及照片編號清單";
     textarea.placeholder=`例如：
 (照明系統)A棟17F外牆LOGO燈圖說未標示	重新標示	62
 (照明系統)A棟17F外牆LOGO燈圖說未標示	重新標示	63
 (照明系統)A棟17F排煙室燈具故障	檢修復原	64
 (照明系統)A棟3F外牆陽台燈故障	檢修復原	73`;
-    formatHint.textContent="三欄模式：每列一筆，格式為「缺失敘述 + Tab + 改善建議 + Tab + 照片號碼」。樓層、棟別與摘要會完全依缺失敘述判斷。";
+    formatHint.textContent="每列一筆，以 Tab 分隔：缺失敘述、改善建議、照片編號。";
   }else{
-    inputTitle.innerHTML='<span class="step">3</span>貼上照片編號清單';
+    inputTitle.textContent="貼上照片編號清單";
     textarea.placeholder=`例如：
 1
 11
@@ -286,7 +491,7 @@ function updateModeUI(){
     formatHint.textContent="純編號模式：可用換行、逗號或範圍，例如 1, 2, 10-15。";
   }
 }
-updateModeUI();refreshProfile();
+updateModeUI();refreshProfile();updateOutputUI();
 
 function setProgress(done,total,text){barEl.style.width=(total?Math.round(done/total*100):0)+"%";if(text)statusEl.textContent=text}
 function parseInput(input,mode){return mode==="advice"?parseAdviceRows(input):parseNumberRows(input)}
@@ -552,16 +757,16 @@ async function scanPdf(file, nums, metaByNo, profile){
 
 async function run(){
   if(running)return;
-  const file=$("pdfFile").files[0], mode=getMode();
+  const file=$("pdfFile").files[0], mode=getMode(), full=getOutputMode()==="full";
   if(mode==="docx"&&(!docxRecords?.length||docxBusy)){alert("請先完成缺失項目 Word 匯入。");return;}
   const parsed=mode==="docx"?docxRecords.slice():parseInput(textarea.value,mode), nums=parsed.map(x=>x.photoNo), metaByNo=new Map(parsed.map(x=>[x.photoNo,x]));
   if(!file){alert("請先選擇 PDF。");return} if(!nums.length){alert("請匯入缺失項目 Word 或輸入有效的照片清單。");return}
   if(typeof pdfjsLib==="undefined"||typeof PDFLib==="undefined"){messageEl.innerHTML='<div class="box warn">PDF 模組未載入。請確認三個 JS 檔案位於 pdf-lib-master/libs/。</div>';return;}
-  releaseOutput();messageEl.innerHTML="";summaryEl.textContent="";floorTagsEl.innerHTML="";resultTableEl.innerHTML="";
+  releaseOutput();messageEl.innerHTML="";summaryEl.textContent="";floorTagsEl.innerHTML="";floorTagsEl.hidden=true;resultTableEl.innerHTML="";
   const profile=chooseProfile(file,nums.length);
-  $("memoryHint").textContent=(profile.low?"本次使用省記憶體模式。":"本次使用高解析導航模式。")+" 原始檢驗照片品質不變。";
+  $("memoryHint").textContent=(profile.low?"本次使用省記憶體模式。":full?"本次使用高解析導航模式。":"本次僅框選照片。")+" 原始照片品質不變。";
   running=true; syncRunButton();
-  const lockControls=[...document.querySelectorAll('input[name="inputMode"]'),$("pdfFile"),docxFileEl,textarea,$("clearBtn"),$("testBtn"),$("memoryMode")];
+  const lockControls=[...document.querySelectorAll('input[name="inputMode"],input[name="outputMode"]'),$("pdfFile"),docxFileEl,textarea,$("clearBtn"),$("testBtn"),$("memoryMode")];
   lockControls.forEach(el=>el.disabled=true);
   try{
     let foundMap;
@@ -582,16 +787,16 @@ async function run(){
     if(!found.length){messageEl.innerHTML=`<div class="box warn">沒有找到任何可框選的「照片 N」文字。</div>`;setProgress(1,1,"未產生 PDF。");return}
 
     // PDF-lib 的頁面陣列與圖像物件留在獨立函式，返回後可回收，再建立下載 Blob。
-    let exported=await editPdf(file,nums.length,found,missing,profile);
+    let exported=await editPdf(file,nums.length,found,missing,profile,full);
     await yieldUI();
     let {bytes:out,navData,navCount}=exported;exported=null;
     const blob=new Blob([out],{type:"application/pdf"}), clean=file.name.replace(/\.pdf$/i,"");
     out=null;
-    setOutput(blob,`${clean}_改良版淺藍框選_樓層導航.pdf`);
-    renderSummary(found,missing,navData,navCount);
+    setOutput(blob,`${clean}_${full?"淺藍框選_樓層導航":"淺藍框選"}.pdf`);
+    renderSummary(found,missing,navData,navCount,full);
     const drawCount=found.filter(x=>x.needsDrawCheck).length, sealCount=found.filter(x=>x.needsSeal).length;
     messageEl.innerHTML=`<div class="box ${missing.length?"warn":"ok"}">輸入 ${nums.length} 個編號；找到 ${found.length} 處；框選 ${found.length} 處。
-圖面確認：${drawCount} 筆；技師用印：${sealCount} 筆。
+${full?`圖面確認：${drawCount} 筆；技師用印：${sealCount} 筆。`:"僅加上淺藍框；保留原始頁數。"}
 ${missing.length?"找不到："+missing.join(", "):"全部找到。"}
 資料來源：${mode==="docx"?"缺失項目 Word":mode==="advice"?"三欄清單":"照片編號清單"}。</div>`;
     setProgress(1,1,"完成｜請按「下載完整 PDF」。");
@@ -599,15 +804,15 @@ ${missing.length?"找不到："+missing.join(", "):"全部找到。"}
   finally{running=false;lockControls.forEach(el=>el.disabled=false);syncRunButton()}
 }
 
-async function editPdf(file,inputCount,found,missing,profile){
+async function editPdf(file,inputCount,found,missing,profile,full=true){
     setProgress(52,100,"階段 2/4｜載入 PDF 並建立淺藍框…");
     await yieldUI();
     const pdfLibDoc=await PDFLib.PDFDocument.load(await file.arrayBuffer(),{updateMetadata:false,parseSpeed:profile.low?50:100});
     const pages=pdfLibDoc.getPages();
 
     // 先準備標記圖片，避免每筆重複嵌入造成疊圖或效率問題
-    const drawMarkerImg=found.some(r=>r.needsDrawCheck)?await pdfLibDoc.embedPng(await makeMarkerPngBytes("圖面確認",DRAW_RGB)):null;
-    const sealMarkerImg=found.some(r=>r.needsSeal)?await pdfLibDoc.embedPng(await makeMarkerPngBytes("技師用印",SEAL_RGB)):null;
+    const drawMarkerImg=full&&found.some(r=>r.needsDrawCheck)?await pdfLibDoc.embedPng(await makeMarkerPngBytes("圖面確認",DRAW_RGB)):null;
+    const sealMarkerImg=full&&found.some(r=>r.needsSeal)?await pdfLibDoc.embedPng(await makeMarkerPngBytes("技師用印",SEAL_RGB)):null;
     if(drawMarkerImg)await drawMarkerImg.embed();
     if(sealMarkerImg)await sealMarkerImg.embed();
 
@@ -618,10 +823,17 @@ async function editPdf(file,inputCount,found,missing,profile){
       const x=Math.max(0,r.bbox.x-padX), y=Math.max(0,pageYToPdfY(pageH,r.bbox.yTop,r.bbox.h)-padY), w=r.bbox.w+padX*2, h=r.bbox.h+padY*2;
       page.drawRectangle({x,y,width:w,height:h,color:PDFLib.rgb(BLUE_RGB.r,BLUE_RGB.g,BLUE_RGB.b),opacity:.35,borderColor:PDFLib.rgb(.02,.52,.70),borderWidth:1.2,borderOpacity:.9});
       let markerX=x, markerY=Math.min(pageH-18,y+h+4);
-      if(r.needsDrawCheck){page.drawImage(drawMarkerImg,{x:markerX,y:markerY,width:58,height:16}); markerX+=62}
-      if(r.needsSeal){page.drawImage(sealMarkerImg,{x:markerX,y:markerY,width:58,height:16})}
+      if(drawMarkerImg&&r.needsDrawCheck){page.drawImage(drawMarkerImg,{x:markerX,y:markerY,width:58,height:16}); markerX+=62}
+      if(sealMarkerImg&&r.needsSeal){page.drawImage(sealMarkerImg,{x:markerX,y:markerY,width:58,height:16})}
       r.pdfRect={x,y,w,h}; r.destY=Math.min(pageH,y+h+120);
       if(++marked%40===0){setProgress(52+12*marked/found.length,100,`階段 2/4｜已標記 ${marked}/${found.length} 筆`);await yieldUI();}
+    }
+
+    if(!full){
+      setProgress(91,100,"儲存框選 PDF，請保持畫面開啟…");
+      await yieldUI();
+      const bytes=await pdfLibDoc.save({objectsPerTick:profile.low?20:50,updateFieldAppearances:false});
+      return {bytes,navData:[],navCount:0};
     }
 
     const navData=buildNavData(found), firstPage=pages[0], navW=firstPage.getWidth(), navH=firstPage.getHeight();
@@ -829,15 +1041,16 @@ async function canvasToPngBytes(canvas){
   return await blob.arrayBuffer();
 }
 function roundRect(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();if(fill)ctx.fill();if(stroke)ctx.stroke()}
-function renderSummary(found,missing,navData,outputPageOffset=0){
+function renderSummary(found,missing,navData,outputPageOffset=0,full=true){
   const drawCount=found.filter(x=>x.needsDrawCheck).length,sealCount=found.filter(x=>x.needsSeal).length;
-  summaryEl.textContent=`找到 ${found.length} 筆；未找到 ${missing.length} 筆；圖面確認 ${drawCount} 筆；技師用印 ${sealCount} 筆；導航共 ${outputPageOffset} 頁。`;
-  floorTagsEl.innerHTML=navData.map(g=>`<span class="pill">${escapeHtml(displayNavKey(g.floor))}｜${g.items.length}</span>`).join("");
-  const records=navData.flatMap(g=>g.items), pageSize=50, total=Math.max(1,Math.ceil(records.length/pageSize));
+  summaryEl.textContent=full?`找到 ${found.length} 筆｜未找到 ${missing.length} 筆｜圖面確認 ${drawCount}｜技師用印 ${sealCount}｜導航 ${outputPageOffset} 頁`:`框選 ${found.length} 筆｜未找到 ${missing.length} 筆｜保留原 PDF 頁數`;
+  floorTagsEl.hidden=!full;floorTagsEl.innerHTML=full?navData.map(g=>`<span class="pill">${escapeHtml(displayNavKey(g.floor))}｜${g.items.length}</span>`).join(""):"";
+  const records=full?navData.flatMap(g=>g.items):found.slice().sort((a,b)=>a.photoNo-b.photoNo),pageSize=50,total=Math.max(1,Math.ceil(records.length/pageSize));
   let page=0;
   function render(){
-    const rows=records.slice(page*pageSize,(page+1)*pageSize).map(r=>`<tr><td>${escapeHtml(displayNavKey(r.navKey||r.floor))}</td><td>照片 ${r.photoNo}</td><td>第 ${r.pageNoOriginal+outputPageOffset} 頁</td><td>${escapeHtml(r.summary)}</td><td>${r.needsDrawCheck?"●":""}</td><td>${r.needsSeal?"●":""}</td><td>${escapeHtml(r.advice||"")}</td></tr>`).join("");
-    resultTableEl.innerHTML=`<div class="table-scroll"><table><thead><tr><th>樓層</th><th>照片</th><th>頁碼</th><th>摘要</th><th>圖面確認</th><th>技師用印</th><th>改善建議</th></tr></thead><tbody>${rows}</tbody></table></div><div class="pager"><button type="button" class="ghost" id="prevResults" ${page===0?"disabled":""}>上一頁</button><span class="small">第 ${page+1}/${total} 頁｜${page*pageSize+1}–${Math.min(records.length,(page+1)*pageSize)} 筆（PDF 內包含全部）</span><button type="button" class="ghost" id="nextResults" ${page+1===total?"disabled":""}>下一頁</button></div>`;
+    const rows=records.slice(page*pageSize,(page+1)*pageSize).map(r=>full?`<tr><td>${escapeHtml(displayNavKey(r.navKey||r.floor))}</td><td>照片 ${r.photoNo}</td><td>第 ${r.pageNoOriginal+outputPageOffset} 頁</td><td>${escapeHtml(r.summary)}</td><td>${r.needsDrawCheck?"●":""}</td><td>${r.needsSeal?"●":""}</td><td>${escapeHtml(r.advice||"")}</td></tr>`:`<tr><td>照片 ${r.photoNo}</td><td>第 ${r.pageNoOriginal} 頁</td><td>已框選</td></tr>`).join("");
+    const headers=full?"樓層|照片|頁碼|摘要|圖面確認|技師用印|改善建議":"照片|原 PDF 頁碼|狀態";
+    resultTableEl.innerHTML=`<div class="table-scroll${full?"":" compact"}"><table><thead><tr>${headers.split("|").map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><div class="pager"><button type="button" class="ghost" id="prevResults" ${page===0?"disabled":""}>上一頁</button><span class="small">第 ${page+1}/${total} 頁｜${page*pageSize+1}–${Math.min(records.length,(page+1)*pageSize)} 筆</span><button type="button" class="ghost" id="nextResults" ${page+1===total?"disabled":""}>下一頁</button></div>`;
     $("prevResults").onclick=()=>{if(page>0){page--;render()}};
     $("nextResults").onclick=()=>{if(page+1<total){page++;render()}};
   }
